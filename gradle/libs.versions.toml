@@ -13,7 +13,7 @@ adventure = "5.2.0"
 picocli = "4.7.7"
 jline = "4.7.1"
 spark = "1.10.166-SNAPSHOT"
-emotecraft = "3.5.0-b.build.179"
+emotecraft = "3.6.0-a.build.181"
 playeranim = "1.3.0+mc.26.x"
 junit = "6.1.3"
 

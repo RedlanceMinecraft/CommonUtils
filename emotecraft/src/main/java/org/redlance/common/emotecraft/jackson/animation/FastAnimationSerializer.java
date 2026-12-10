@@ -96,8 +96,10 @@ public class FastAnimationSerializer extends ValueSerializer<Animation> {
             version.remove(PacketConfig.LEGACY_ANIMATION_FORMAT);
 
             int maxVer = AnimationBinary.getCurrentVersion();
-            if (maxVer > 6) {
+            if (maxVer > 7) {
                 version.put(PacketConfig.NEW_ANIMATION_FORMAT, (byte) maxVer);
+            } else if (KeyframeUtils.hasCustomModels(animation)) {
+                version.put(PacketConfig.NEW_ANIMATION_FORMAT, (byte) 7);
             } else {
                 version.put(PacketConfig.NEW_ANIMATION_FORMAT, (byte) 5);
             }
@@ -110,6 +112,15 @@ public class FastAnimationSerializer extends ValueSerializer<Animation> {
             version.put(PacketConfig.HEADER_PACKET, (byte) 2);
         } else {
             version.put(PacketConfig.HEADER_PACKET, (byte) 1);
+        }
+
+        byte iconVersion = EmotePacket.defaultVersions.get(PacketConfig.ICON_PACKET);
+        if (iconVersion > 0x13) {
+            version.put(PacketConfig.ICON_PACKET, iconVersion);
+        } else if (version.getOrDefault(PacketConfig.NEW_ANIMATION_FORMAT, (byte) 0) >= 7) {
+            version.put(PacketConfig.ICON_PACKET, (byte) 0x13);
+        } else {
+            version.put(PacketConfig.ICON_PACKET, (byte) 0x12);
         }
 
         return version;

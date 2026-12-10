@@ -1,6 +1,7 @@
 package org.redlance.common.emotecraft;
 
 import com.zigythebird.playeranimcore.animation.Animation;
+import com.zigythebird.playeranimcore.animation.CustomModelBone;
 import com.zigythebird.playeranimcore.animation.keyframe.BoneAnimation;
 import com.zigythebird.playeranimcore.animation.keyframe.Keyframe;
 import com.zigythebird.playeranimcore.animation.keyframe.KeyframeStack;
@@ -61,6 +62,15 @@ public class KeyframeUtils {
             }
         }
 
+        return false;
+    }
+
+    public static boolean hasCustomModels(Animation animation) {
+        for (CustomModelBone bone : animation.bones().values()) {
+            if (bone.hasModelData() || bone.texture() != null) {
+                return true;
+            }
+        }
         return false;
     }
 }
